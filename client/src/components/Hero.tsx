@@ -14,7 +14,6 @@ export function Hero() {
           className="w-full h-full object-cover"
         />
       </div>
-
       {/* Content */}
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
@@ -22,9 +21,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-white mb-6 tracking-tight">
-            DataSeek Solutions
-          </h1>
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-white mb-6 tracking-tight">Dataseek Solutions</h1>
           <p className="mt-4 text-xl md:text-2xl text-gray-200 font-light max-w-3xl mx-auto leading-relaxed">
             Empowering businesses with a data driven mindset to foster value creation
           </p>
@@ -35,7 +32,6 @@ export function Hero() {
           </div>
         </motion.div>
       </div>
-
       {/* Scroll Indicator */}
       <motion.div
         className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20"
