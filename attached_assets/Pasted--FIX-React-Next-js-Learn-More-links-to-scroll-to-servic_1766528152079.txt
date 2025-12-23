@@ -1,0 +1,47 @@
+**FIX React Next.js "Learn More" links to scroll to service sections on SAME PAGE instead of navigating away.**
+
+**PROBLEM:** `<Link href="/services#${service.anchor}">` goes to external services page.
+
+**SOLUTION:** Change to smooth scroll on current page using `href="#${service.anchor}"` 
+
+**1. REPLACE the broken Link:**
+// WRONG - goes to external page
+
+<Link href={`/services#${service.anchor}`}> <a className="text-blue-600 hover:text-blue-800 text-sm font-semibold transition-colors"> Learn More → </a> </Link> <!-- CORRECT - scrolls on same page -->
+<a href={#${service.anchor}} className="text-blue-600 hover:text-blue-800 text-sm font-semibold transition-colors">
+Learn More →
+</a>
+
+text
+
+**2. Target sections need matching IDs:**
+// Service detail sections must have these EXACT IDs:
+
+<div id={service.anchor} className="flex items-start gap-6"> <div className="w-16 h-16 rounded-lg bg-gradient-to-br from-[#031A37] to-[#052448] flex items-center justify-center text-white flex-shrink-0"> <service.icon className="w-8 h-8" /> </div> <div className="flex-1"> <h2 className="text-3xl md:text-4xl font-bold text-[#031A37] mb-6"> {service.title} </h2> <p className="text-lg text-gray-700 leading-relaxed"> {service.description} </p> </div> </div> ```
+3. ADD smooth scroll JavaScript (useEffect):
+
+text
+useEffect(() => {
+  const handleScroll = (e) => {
+    if (e.target.matches('a[href^="#"]')) {
+      e.preventDefault();
+      const targetId = e.target.getAttribute('href').substring(1);
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
+  document.addEventListener('click', handleScroll);
+  return () => document.removeEventListener('click', handleScroll);
+}, []);
+4. Service data must have matching anchors:
+
+text
+const services = [
+  { title: 'Data Management', anchor: 'data-mgmt', description: '...', icon: Database },
+  { title: 'Integrations', anchor: 'integrations', description: '...', icon: LinkIcon },
+  { title: 'Strategy and Advising', anchor: 'strategy', description: '...', icon: ChartBar },
+  { title: 'AI Solutions', anchor: 'ai-solutions', description: '...', icon: Sparkles }
+];
