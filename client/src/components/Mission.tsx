@@ -2,13 +2,13 @@ import { motion } from "framer-motion";
 
 export function Mission() {
   return (
-    <section className="py-24 bg-white">
+    <section id="about" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-4xl mx-auto"
+          className="text-center max-w-4xl mx-auto bg-gray-50 border border-gray-200 rounded-lg p-12 md:p-16"
         >
           <h2 className="text-4xl md:text-5xl font-display font-bold text-[#031A37] mb-8">
             Our Mission
