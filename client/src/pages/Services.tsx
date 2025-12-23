@@ -8,21 +8,25 @@ const detailedServices = [
     title: "Data Management",
     description: "We specialize in Master Data Management (MDM) to ensure your business operates with a single, trusted view of its business critical data. Using Reltio MDM, we unify and cleanse fragmented information across systems, eliminating duplicates and inconsistencies. This gives your teams access to accurate, real-time, and governed data that drives better decisions, improves compliance, and supports seamless integrations across the enterprise.",
     icon: Database,
+    anchor: "data-management",
   },
   {
     title: "Integrations",
     description: "We connect applications and systems so your data moves seamlessly across the enterprise. Using platforms like Workato and Informatica, we design integrations that eliminate silos, automate workflows, and ensure consistent, real-time data flow. The result is a connected ecosystem where your tools, teams, and processes work together without friction.",
     icon: Zap,
+    anchor: "integrations",
   },
   {
     title: "Strategy and Advising",
     description: "We provide expert guidance to help you design and execute a modern data strategy. From aligning data initiatives with business goals to building scalable architectures, we deliver clear, actionable advising that ensures your organization gets the most value from its data investments.",
     icon: Compass,
+    anchor: "strategy-and-advising",
   },
   {
     title: "AI Solutions",
     description: "We help you leverage unified data to build and deploy AI models that deliver real business outcomes. From predictive analytics to intelligent applications, our solutions turn your data into automated insights, enabling faster decisions, smarter processes, and scalable innovation.",
     icon: Brain,
+    anchor: "ai-solutions",
   },
 ];
 
@@ -50,10 +54,11 @@ export default function ServicesPage() {
             {detailedServices.map((service, index) => (
               <motion.div
                 key={service.title}
+                id={service.anchor}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="border-b border-gray-200 pb-16 last:border-0"
+                className="border-b border-gray-200 pb-16 last:border-0 scroll-mt-20"
               >
                 <div className="flex items-start gap-6">
                   <div className="w-16 h-16 rounded-lg bg-gradient-to-br from-[#031A37] to-[#052448] flex items-center justify-center text-white flex-shrink-0">

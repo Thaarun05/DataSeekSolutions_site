@@ -7,21 +7,25 @@ const serviceOverview = [
     title: "Data Management",
     tagline: "Make data an enterprise asset",
     icon: Database,
+    anchor: "data-management",
   },
   {
     title: "Integrations",
     tagline: "Connect systems and applications seamlessly",
     icon: Zap,
+    anchor: "integrations",
   },
   {
     title: "Strategy and Advising",
     tagline: "Practical strategies to turn your data into business value",
     icon: Compass,
+    anchor: "strategy-and-advising",
   },
   {
     title: "AI Solutions",
     tagline: "Apply AI to automate and optimize decisions.",
     icon: Brain,
+    anchor: "ai-solutions",
   },
 ];
 
@@ -59,7 +63,7 @@ export function Services() {
               <p className="text-sm text-gray-600 mb-4">
                 {service.tagline}
               </p>
-              <Link href="/services">
+              <Link href={`/services#${service.anchor}`}>
                 <a className="text-blue-600 hover:text-blue-800 text-sm font-semibold transition-colors">
                   Learn More →
                 </a>
