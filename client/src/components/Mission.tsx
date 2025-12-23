@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 export function Mission() {
   return (
-    <section id="about" className="py-24 bg-[#fcfdff]">
+    <section id="about" className="py-24 bg-[#041837]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
