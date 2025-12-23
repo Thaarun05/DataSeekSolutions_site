@@ -49,9 +49,13 @@ export function Navbar() {
             <a 
               href="#home" 
               onClick={(e) => scrollToSection(e, "#home")}
-              className="text-white font-display font-bold text-2xl tracking-tight"
+              className="flex items-center gap-3 hover:opacity-80 transition-opacity"
             >
-              DataSeek Solutions
+              <img 
+                src="/dataseek-logo.png" 
+                alt="DataSeek Solutions Logo" 
+                className="h-10 md:h-12 w-auto"
+              />
             </a>
           </div>
           
