@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, Send } from "lucide-react";
+import { Phone, MapPin, Send } from "lucide-react";
 import { useSubmitContact } from "@/hooks/use-contact";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -46,16 +46,6 @@ export function Contact() {
             </p>
 
             <div className="space-y-8">
-              <div className="flex items-start space-x-4">
-                <div className="bg-white/10 p-3 rounded-lg">
-                  <Mail className="w-6 h-6 text-blue-300" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg">Email Us</h3>
-                  <p className="text-gray-300">info@dataseeksolutions.com</p>
-                </div>
-              </div>
-
               <div className="flex items-start space-x-4">
                 <div className="bg-white/10 p-3 rounded-lg">
                   <Phone className="w-6 h-6 text-blue-300" />
