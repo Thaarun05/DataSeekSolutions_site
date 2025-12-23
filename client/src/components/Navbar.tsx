@@ -50,9 +50,7 @@ export function Navbar() {
               href="#home" 
               onClick={(e) => scrollToSection(e, "#home")}
               className="text-white font-display font-bold text-2xl tracking-tight"
-            >
-              DataSeek Solutions
-            </a>
+            >Dataseek Solutions</a>
           </div>
           
           {/* Desktop Menu */}
@@ -82,7 +80,6 @@ export function Navbar() {
           </div>
         </div>
       </div>
-
       {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
