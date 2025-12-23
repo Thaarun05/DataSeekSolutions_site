@@ -10,6 +10,39 @@ const navLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
+function DataSeekLogo() {
+  return (
+    <svg 
+      viewBox="0 0 200 80" 
+      className="h-14 md:h-20 w-auto"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {/* Stylized S curve */}
+      <path
+        d="M 25 15 Q 35 25 25 35 Q 15 45 25 55 Q 35 65 25 75"
+        stroke="#E8B5A0"
+        strokeWidth="6"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      
+      {/* DATASEEK text */}
+      <text
+        x="50"
+        y="50"
+        fontSize="32"
+        fontWeight="700"
+        fill="white"
+        fontFamily="'Quicksand', sans-serif"
+        letterSpacing="2"
+      >
+        DATASEEK
+      </text>
+    </svg>
+  );
+}
+
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -49,13 +82,9 @@ export function Navbar() {
             <a 
               href="#home" 
               onClick={(e) => scrollToSection(e, "#home")}
-              className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+              className="flex items-center hover:opacity-90 transition-opacity duration-200"
             >
-              <img 
-                src="/dataseek-logo.png" 
-                alt="DataSeek Solutions Logo" 
-                className="h-10 md:h-12 w-auto"
-              />
+              <DataSeekLogo />
             </a>
           </div>
           
